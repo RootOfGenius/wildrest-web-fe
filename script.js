@@ -242,6 +242,7 @@ function showPhoto(index) {
 document.querySelector("#anh").hidden = !ANH_MAY_CHU.length;
 document.querySelector('#menu a[href="#anh"]').hidden = !ANH_MAY_CHU.length;
 const photoTemplate = document.querySelector("#gallery-item");
+const galleryItems = document.createDocumentFragment();
 ANH_MAY_CHU.forEach(({ src, alt, chuThich, width, height }, index) => {
   const item = photoTemplate.content.cloneNode(true);
   const button = item.querySelector("button");
@@ -262,8 +263,9 @@ ANH_MAY_CHU.forEach(({ src, alt, chuThich, width, height }, index) => {
     showPhoto(index);
     lightbox.showModal();
   });
-  gallery.append(item);
+  galleryItems.append(item);
 });
+gallery.append(galleryItems);
 
 lightbox
   .querySelector("[data-close]")

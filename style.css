@@ -244,6 +244,16 @@ button {
   width: 100%;
   filter: drop-shadow(0 10px 12px #3d250d50);
 }
+.hero-heading-text {
+  display: block;
+  margin: 14px auto;
+  padding: 10px 16px;
+  background: #fff8eef2;
+  border: 2px solid #8a4a1c66;
+  color: var(--chu-toi);
+  font: 700 clamp(18px, 2.2vw, 24px)/1.5 var(--heading);
+  text-wrap: balance;
+}
 .slogan {
   display: table;
   max-width: 100%;
@@ -811,6 +821,22 @@ footer p {
   min-height: 44px;
   font-size: 13px;
   color: #ffcf95;
+}
+@media (max-width: 767px) {
+  .header nav > a:not(.button),
+  .button,
+  .join-heading p,
+  .ip-box strong,
+  .copy-button,
+  .port-row,
+  .gallery-card figcaption,
+  .vote-box p,
+  .socials a {
+    font-size: 16px;
+  }
+  .socials {
+    gap: 12px 20px;
+  }
 }
 .socials a:hover {
   text-decoration: underline;
@@ -1428,5 +1454,13 @@ body:has(.gallery-lightbox[open]) {
   .js-motion .reveal {
     opacity: 1;
     transform: none;
+  }
+}
+@media (max-width: 767px) {
+  .join-heading p {
+    font-size: 14px;
+  }
+  .faq-list summary {
+    font-size: 16px;
   }
 }

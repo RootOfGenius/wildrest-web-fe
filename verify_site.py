@@ -18,7 +18,7 @@ with sync_playwright() as p:
         page.set_viewport_size({'width': width, 'height': 900})
         page.goto('http://localhost:8080', wait_until='networkidle')
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), width
-        assert page.locator('#hero-title img').get_attribute('alt') == 'WildRest.vn — Server Minecraft sinh tồn Việt Nam'
+        assert page.locator('#hero-title').inner_text() == 'WildRest.vn · Minecraft sinh tồn Việt Nam'
         assert page.locator('.hero .badge').inner_text() == 'ĐÃ MỞ CỬA · 15/11/2026'
         assert page.get_by_role('link', name='Cách vào server').get_attribute('href') == '#cach-vao'
         assert page.locator('[data-copy]:visible').count() == 3
@@ -96,6 +96,9 @@ with sync_playwright() as p:
     no_js.goto('http://localhost:8080')
     assert no_js.locator('[data-ip]').all_text_contents() == ['play.wildrest.vn'] * 2
     assert no_js.locator('#bedrock-port').inner_text() == '19132'
+    assert no_js.locator('h1').count() == 1
+    assert no_js.locator('h1').inner_text() == 'WildRest.vn · Minecraft sinh tồn Việt Nam'
+    assert 100 <= len(no_js.locator('meta[name="description"]').get_attribute('content')) <= 130
     assert no_js.locator('#update-list time').evaluate_all('(dates) => dates.map(date => date.dateTime)') == ['2026-11-15', '2026-11-14', '2026-11-12']
     no_js.close()
     page.set_viewport_size({'width': 390, 'height': 844})
